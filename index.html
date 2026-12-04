@@ -1,8 +1,85 @@
-<!doctype html>
-<html lang="ru"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="refresh" content="0; url=https://teen-meetings.smilingplume1024.chatgpt.site/">
-<title>Подростки · Журнал</title>
-<style>body{margin:0;display:grid;place-items:center;min-height:100svh;background:#3d35ff;color:white;font:18px system-ui;text-align:center}a{display:inline-block;padding:14px 20px;background:#c8f53b;color:#101019;border:3px solid;border-radius:14px;box-shadow:4px 4px;font-weight:700;text-decoration:none}</style></head>
-<body><main><h1>Подростки</h1><p>Переходим в закрытый журнал…</p><a href="https://teen-meetings.smilingplume1024.chatgpt.site/">Открыть журнал</a></main></body></html>
+<!doctype html><html lang="ru" data-theme="light"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Подростки</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Onest:wght@400;500;600;700&family=Pangolin&display=swap">
+<style>
+/* Layout: синий хиро-баннер с огромным заголовком и стикерами, бегущая строка, ниже — бриф слева и карточки-стикеры справа (необрутализм: толстые обводки, жёсткие тени цвета типа игры) */
+:root{
+  --bg:#E9E8FF; --dot:#C8C5F4; --paper:#FFFFFF; --sunk:#F4F3FF; --ink:#0D0D14; --muted:#4A4864; --line:#0D0D14; --shadow:#0D0D14;
+  --hero:#3D35FF; --hero-ink:#FFFFFF; --danger:#C4122F;
+  --pink:#FF4FA3; --lime:#C8F53B; --orange:#FF8A1F; --violet:#A07BFF; --cyan:#2CC5FF; --yellow:#FFD83D;
+  --k1:var(--cyan); --k2:var(--orange); --k3:var(--violet); --k4:var(--lime); --k5:var(--pink);
+  --on-k:#0D0D14; --stk-line:#0D0D14; --bad:#FF6B5E;
+  --display:"Oswald", "Arial Narrow", Impact, sans-serif;
+  --body:"Onest", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --hand:"Pangolin", "Comic Sans MS", cursive;
+  --r:16px;
+}
+*{box-sizing:border-box}body{margin:0;font:16px var(--body);color:var(--ink);background:radial-gradient(var(--dot) 1px,transparent 1px) 0 0/15px 15px var(--bg)}header{background:var(--hero);color:white}main,article{max-width:980px;margin:auto;padding:24px 16px}h1,h2{font-family:var(--display);text-transform:uppercase;margin:0}h1{font-size:clamp(43px,9vw,94px);letter-spacing:-.04em;line-height:1.15}aside{float:right;transform:rotate(7deg);background:var(--pink);color:black;font:24px var(--hand);padding:10px;border:3px solid;border-radius:50%;box-shadow:4px 4px;margin:12px 4px}footer{background:var(--lime);border-block:3px solid;text-align:center;padding:9px;font-weight:800;font-size:13px;letter-spacing:1px}button,input,textarea,select,section,dialog{font:inherit;color:inherit;background:var(--paper);border:2px solid;border-radius:12px;padding:10px;max-width:100%}button,section,dialog{box-shadow:3px 4px var(--shadow)}button{cursor:pointer;font-weight:700}button:active{transform:translate(2px,2px)}nav,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:18px}section{padding:18px;margin:16px 0}.on{background:var(--lime)}.add{background:var(--yellow);margin-left:auto}.person{flex:1;text-align:left;box-shadow:none;border:none;padding:4px;min-width:110px}.line{border-top:2px dashed var(--dot);padding:14px 0;margin:0;gap:6px}small{display:block;font-weight:500;color:var(--muted)}dialog{width:400px}dialog input,textarea{display:block;width:100%;margin:6px 0 15px}dialog::backdrop{background:#15113588}b{display:inline-block;background:var(--cyan);padding:7px;border:2px solid;border-radius:8px;margin:4px}img{width:38px;height:38px;border-radius:50%;vertical-align:middle}html[data-theme=dark]{--bg:#161525;--dot:#363451;--paper:#26243c;--ink:white;--muted:#cbc9df;--shadow:#706aff;color-scheme:dark}footer,b,.on,.add{color:#101019}@media(max-width:550px){main{padding:16px 9px}section{padding:12px}button{font-size:14px;padding:8px}aside{font-size:15px}nav{gap:6px}.line .person{min-width:100%}}
+</style><header><article><aside>16:00 ★</aside>КОМАНДА ЛИДЕРОВ<h1>Подростки</h1></article></header><footer>★ ПЕРВАЯ И ТРЕТЬЯ СУББОТА МЕСЯЦА ★</footer>
+<form id="pinForm" style="max-width:420px;margin:32px auto;padding:12px"><section><h2>Вход для лидеров</h2><p>Введите четыре цифры</p><input id="codeBox" type="password" aria-label="PIN" inputmode="numeric" required pattern="[0-9]{4}" maxlength="4" style="letter-spacing:8px;width:140px"> <button class="on">Войти</button><p id="err" role="status"></p></section></form><details id="emailPanel" style="text-align:center"><summary>Войти по почте</summary><form id="loginForm" style="max-width:430px;margin:40px auto;padding:16px"><section><h2>Вход для лидеров</h2><p><label>Почта<br><input id="mail" type="email" autocomplete="username" required></label></p><p><label>Пароль<br><input id="pass" type="password" autocomplete="current-password" required></label></p><button class="on" id="enter">Войти</button><p id="info" role="status"></p></section></form></details><main hidden><button style="float:right" onclick="leave()">Выйти</button>
+<nav id="tabs"></nav><div id="view">Загружаем журнал…</div><p id="msg"></p></main>
+<dialog id="card"><form id="profile"><h2>Карточка подростка</h2>Имя и фамилия<input required maxlength="70" id="fio">Дата рождения<input id="born" placeholder="ДД.ММ" pattern="[0-9]{2}[.][0-9]{2}">Фото<input type=file accept="image/*" id="pic">Заметки<textarea id="note" maxlength="1500"></textarea><div id="hist"></div><button class=on>Сохранить</button> <button type=button onclick="card.close()">Закрыть</button></form></dialog>
+<script>const URL_DB='https://nylzppdxnyfjcogdwaft.supabase.co',PUBLIC_KEY='sb_publishable_D3ceGolhDUON5s6ffDkQ0g_2gKP2Sqx'
+</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+const iso=d=>d.toISOString().slice(0,10),today=iso(new Date(Date.now()+7200000)),shift=(d,n)=>iso(new Date(+new Date(d)+n*86400000)),fmt=d=>new Date(d).toLocaleDateString('ru',{dateStyle:'long',timeZone:'UTC'}),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+let date=today,db={},tab=0,id,period='',busy=false
+while(new Date(date).getUTCDay()!=6||![1,3].includes(Math.ceil(+date.slice(-2)/7)))date=shift(date,1)
+const people=()=>Object.keys(db).filter(k=>/^p[a-f0-9-]{36}$/.test(k)),days=i=>Object.keys(db).filter(k=>k.startsWith(i+'-')).map(k=>k.slice(-10)).sort().reverse(),mark=(i,d)=>db[i+'-'+d]||{},score=m=>(m.y?Number(db.rules?.a??1)+(m.n?Number(db.rules?.b??1):0):0)+(m.x||0),total=i=>days(i).filter(d=>d.startsWith(period)).reduce((s,d)=>s+score(mark(i,d)),0)
+function edit(i){id=i||'p'+crypto.randomUUID();let p=db[id]||{};fio.value=p.name||'';born.value=(p.birth||'').slice(-5).split('-').reverse().join('.');born.max=today;note.value=p.note||'';pic.value='';hist.innerHTML=days(id).map(d=>'<p>'+fmt(d)+' · '+(mark(id,d).y?'Был'+(mark(id,d).n?' с тетрадью':''):'Пропуск')+' · '+score(mark(id,d))+' б.</p>').join('');card.showModal()}
+profile.onsubmit=async e=>{e.preventDefault();let md=born.value.split('.').reverse().join('-');if(md&&(isNaN(Date.parse('2000-'+md))||iso(new Date('2000-'+md)).slice(-5)!==md))return alert('Проверьте дату рождения');let photo=db[id]?.photo||'';if(pic.files.length){let im=await createImageBitmap(pic.files[0]),c=document.createElement('canvas');c.width=c.height=120;c.getContext('2d').drawImage(im,0,0,120,120);photo=c.toDataURL('image/jpeg',.75)}if(fio.value.trim()&&await save(id,{name:fio.value.trim(),birth:born.value.split('.').reverse().join('-'),note:note.value,photo}))card.close()}
+function set(i,t){let m={...mark(i,date)};if(t=='late')m.late=!m.late;else if(t=='x'){let x=Number(prompt('Дополнительные баллы за встречу',m.x||0)??NaN);if(!Number.isInteger(x)||Math.abs(x)>100)return;m.x=x}else if(t=='n')m.n=!m.n;else{m.y=m.y===t?null:t;if(!m.y)m.n=false}save(i+'-'+date,m)}
+function birthday(i){let s='-'+db[i].birth.slice(-5),y=+today.slice(0,4);if(y+s<today)y++;return iso(new Date(y+s))}
+function render(){
+tabs.innerHTML=['Журнал','Ребята','Рейтинг','Дни рождения','Баллы'].map((s,j)=>'<button class="'+(tab==j?'on':'')+'" onclick="tab='+j+';render()">'+s+'</button>').join('')+'<button onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==\'dark\'?\'light\':\'dark\'">◐</button>'
+let a=people().sort((i,j)=>db[i].name.localeCompare(db[j].name,'ru')),h='',count=f=>a.filter(i=>f(mark(i,date))).length
+if(tab==0)h='<div class=row><h2>Служение</h2><input aria-label="Дата встречи" type=date value="'+date+'" onchange="if(this.value){date=this.value;render()}"><button onclick="date=shift(date,-7);render()">− Неделя</button><button onclick="date=shift(date,7);render()">+ Неделя</button></div><small>Выберите любую дату, чтобы заполнить прошлую или внеплановую встречу.</small><p><b>Пришли '+count(m=>m.y)+'</b><b style="background:var(--pink)">Нет '+count(m=>m.y===false)+'</b><b style="background:var(--yellow)">С тетрадью '+count(m=>m.n)+'</b></p>'
+if(tab==2){h='<select onchange="period=this.value;render()">'+[...new Set(['',today.slice(0,4),today.slice(0,7),...a.flatMap(days).flatMap(d=>[d.slice(0,7),d.slice(0,4)])])].map(d=>'<option '+(period==d?'selected':'')+' value="'+d+'">'+(d||'Всё время')+'</option>').join('')+'</select>';a.sort((i,j)=>total(j)-total(i))}
+if(tab==3)a=a.filter(i=>db[i].birth).sort((i,j)=>birthday(i).localeCompare(birthday(j)))
+if(tab==4){view.innerHTML='<section>Посещение <input id=pa type=number min=0 max=100 value="'+(db.rules?.a??1)+'"><p>Тетрадь <input id=pb type=number min=0 max=100 value="'+(db.rules?.b??1)+'"></p><button onclick="if(pa.checkValidity()&&pb.checkValidity())save(\'rules\',{a:+pa.value,b:+pb.value})">Пересчитать всю историю</button></section>';return}
+view.innerHTML=h+'<section><div class=row><h2>'+['Список','Ребята','Рейтинг','Дни рождения'][tab]+' · '+a.length+'</h2><button class=add onclick="edit()">+ Добавить</button></div>'+(!a.length?'Добавьте первого подростка и укажите дату рождения.':'')+a.map((i,j)=>{
+let p=db[i],m=mark(i,date),ds=days(i).filter(d=>mark(i,d).y!=null),n=ds.filter(d=>mark(i,d).y).length,g=tab==3?'g'+i+birthday(i):'',btn=(t,l,on)=>'<button class="'+(on?'on':'')+'" onclick="set(\''+i+'\','+t+')">'+l+'</button>'
+return '<div class="row line"><button class=person onclick="edit(\''+i+'\')">'+(tab==2?j+1+'. ':'')+(p.photo?.startsWith('data:image/jpeg;base64,')?'<img src="'+esc(p.photo)+'"> ':'')+esc(p.name)+'<small>'+(tab==3?fmt(birthday(i)):tab==1?'Визиты '+n+' · Пропуски '+(ds.length-n)+(ds.length>=2&&ds.slice(0,2).every(d=>!mark(i,d).y)?' · Связаться!':''):tab==0?(m.y==null?'Не отмечен':score(m)+' б.'):'')+'</small></button>'+(tab==0?btn('true','✓ Был',m.y)+btn('false','Нет',m.y===false)+(m.y?btn("'n'",'Тетрадь',m.n)+btn("'late'","Опоздал",m.late)+btn("'x'",'+'+(m.x||0),false):''):tab==3?'<button onclick="assign(\''+g+'\')">'+esc(db[g]?.who||'Назначить')+'</button><button class="'+(db[g]?.done?'on':'')+'" onclick="gift(\''+g+'\')">'+(db[g]?.done?'✓ Куплен':'Купить подарок')+'</button>':'<b>'+total(i)+' б.</b>')+'</div>'}).join('')+'</section>'}
+function assign(g){let who=prompt('Кто купит подарок?',db[g]?.who||'');if(who!=null)save(g,{...db[g],who})}
+function gift(g){save(g,{...db[g],done:!db[g]?.done})}
+</script><script>const client=URL_DB&&PUBLIC_KEY&&window.supabase?.createClient(URL_DB,PUBLIC_KEY,{auth:{persistSession:false,detectSessionInUrl:false}})
+let timer,version=0
+loginForm.onsubmit=async e=>{
+e.preventDefault();enter.disabled=true
+try{
+if(!client)throw Error('Подключение к базе ещё не настроено.')
+let {data,error}=await client.auth.signInWithPassword({email:mail.value.trim(),password:pass.value})
+pass.value=''
+if(error)throw Error('Проверьте почту и пароль.')
+let access=await client.from('journal_team').select('uid').eq('uid',data.user.id).maybeSingle()
+if(!access.data){await client.auth.signOut();throw Error('У этой учётной записи нет доступа к журналу.')}
+pinForm.hidden=emailPanel.hidden=loginForm.hidden=true;document.querySelector('main').hidden=false;await sync();timer=setInterval(sync,15000)
+}catch(err){info.textContent=err.message}finally{enter.disabled=false}}
+async function sync(){if(busy)return;let rev=++version;try{
+let a={},offset=0
+if(ticket)a=await readData();else for(;;){let {data,error}=await client.from('journal_records').select('k,v').order('k').range(offset,offset+99)
+if(error)throw error
+for(let r of data)a[r.k]=r.v
+if(data.length<100)break
+offset+=100}
+if(rev!==version||busy)return
+if(!tabs.innerHTML||JSON.stringify(db)!==JSON.stringify(a)){db=a;render()}msg.textContent=''
+}catch{msg.textContent='Ошибка загрузки. Проверьте подключение.'}}
+async function save(k,v){if(busy){alert('Дождитесь сохранения предыдущей отметки');return false}busy=true;version++
+try{if(ticket){if(!await rpc('j_data',{ticket,item:k,val:v}))throw Error()}else{let {error}=await client.from('journal_records').upsert({k,v}).select('k').single();if(error)throw error}db[k]=v;render();msg.textContent='Сохранено';return true}
+catch{alert('Запись не сохранена. Проверьте доступ.');return false}finally{busy=false}}
+if(!client)info.textContent='База пока не подключена.'
+</script><script>let ticket=''
+async function rpc(fn,args){
+let res=await fetch(URL_DB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:PUBLIC_KEY,'Content-Type':'application/json'},body:JSON.stringify(args)})
+if(!res.ok)throw Error('Не удалось подключиться к базе')
+return res.json()}
+async function readData(){let v=await rpc('j_data',{ticket});if(!v){location.reload();throw Error('Войдите снова')}return v}
+async function leave(){try{await rpc('j_data',{ticket,item:'logout'})}finally{location.reload()}}
+pinForm.onsubmit=async e=>{e.preventDefault();let b=pinForm.querySelector('button');b.disabled=true
+try{let v=await rpc('j_enter',{role_name:'leader',pin:codeBox.value});codeBox.value=''
+if(v==='locked')throw Error('Слишком много попыток. Попробуйте через 15 минут.')
+if(!v||v==='invalid')throw Error('Неверный PIN')
+ticket=v;db=await readData();if(Array.isArray(db))throw Error('Нет доступа');render();pinForm.hidden=emailPanel.hidden=true;document.querySelector('main').hidden=false;timer=setInterval(sync,15000)
+}catch(x){err.textContent=x.message}finally{b.disabled=false}}
+</script></html>

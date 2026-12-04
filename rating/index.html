@@ -1,0 +1,40 @@
+<!doctype html><html lang="ru" data-theme="light"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Рейтинг</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Onest:wght@400;500;600;700&family=Pangolin&display=swap">
+<style>
+/* Layout: синий хиро-баннер с огромным заголовком и стикерами, бегущая строка, ниже — бриф слева и карточки-стикеры справа (необрутализм: толстые обводки, жёсткие тени цвета типа игры) */
+:root{
+  --bg:#E9E8FF; --dot:#C8C5F4; --paper:#FFFFFF; --sunk:#F4F3FF; --ink:#0D0D14; --muted:#4A4864; --line:#0D0D14; --shadow:#0D0D14;
+  --hero:#3D35FF; --hero-ink:#FFFFFF; --danger:#C4122F;
+  --pink:#FF4FA3; --lime:#C8F53B; --orange:#FF8A1F; --violet:#A07BFF; --cyan:#2CC5FF; --yellow:#FFD83D;
+  --k1:var(--cyan); --k2:var(--orange); --k3:var(--violet); --k4:var(--lime); --k5:var(--pink);
+  --on-k:#0D0D14; --stk-line:#0D0D14; --bad:#FF6B5E;
+  --display:"Oswald", "Arial Narrow", Impact, sans-serif;
+  --body:"Onest", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --hand:"Pangolin", "Comic Sans MS", cursive;
+  --r:16px;
+}
+*{box-sizing:border-box}body{margin:0;font:16px var(--body);color:var(--ink);background:radial-gradient(var(--dot) 1px,transparent 1px) 0 0/15px 15px var(--bg)}header{background:var(--hero);color:white}main,article{max-width:980px;margin:auto;padding:24px 16px}h1,h2{font-family:var(--display);text-transform:uppercase;margin:0}h1{font-size:clamp(43px,9vw,94px);letter-spacing:-.04em;line-height:1.15}aside{float:right;transform:rotate(7deg);background:var(--pink);color:black;font:24px var(--hand);padding:10px;border:3px solid;border-radius:50%;box-shadow:4px 4px;margin:12px 4px}footer{background:var(--lime);border-block:3px solid;text-align:center;padding:9px;font-weight:800;font-size:13px;letter-spacing:1px}button,input,textarea,select,section,dialog{font:inherit;color:inherit;background:var(--paper);border:2px solid;border-radius:12px;padding:10px;max-width:100%}button,section,dialog{box-shadow:3px 4px var(--shadow)}button{cursor:pointer;font-weight:700}button:active{transform:translate(2px,2px)}nav,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:18px}section{padding:18px;margin:16px 0}.on{background:var(--lime)}.add{background:var(--yellow);margin-left:auto}.person{flex:1;text-align:left;box-shadow:none;border:none;padding:4px;min-width:110px}.line{border-top:2px dashed var(--dot);padding:14px 0;margin:0;gap:6px}small{display:block;font-weight:500;color:var(--muted)}dialog{width:400px}dialog input,textarea{display:block;width:100%;margin:6px 0 15px}dialog::backdrop{background:#15113588}b{display:inline-block;background:var(--cyan);padding:7px;border:2px solid;border-radius:8px;margin:4px}img{width:38px;height:38px;border-radius:50%;vertical-align:middle}html[data-theme=dark]{--bg:#161525;--dot:#363451;--paper:#26243c;--ink:white;--muted:#cbc9df;--shadow:#706aff;color-scheme:dark}footer,b,.on,.add{color:#101019}@media(max-width:550px){main{padding:16px 9px}section{padding:12px}button{font-size:14px;padding:8px}aside{font-size:15px}nav{gap:6px}.line .person{min-width:100%}}
+</style><header><article><aside>16:00 ★</aside>КОМАНДА ЛИДЕРОВ<h1>Рейтинг</h1></article></header><footer>★ ПЕРВАЯ И ТРЕТЬЯ СУББОТА МЕСЯЦА ★</footer>
+<form id="pinForm" style="max-width:420px;margin:32px auto;padding:12px"><section><h2>Вход для подростков</h2><p>Введите четыре цифры</p><input id="codeBox" type="password" aria-label="PIN" inputmode="numeric" required pattern="[0-9]{4}" maxlength="4" style="letter-spacing:8px;width:140px"> <button class="on">Войти</button><p id="err" role="status"></p></section></form><main hidden><button style="float:right" onclick="leave()">Выйти</button><h2>Общий зачёт</h2><div id="top"></div><section id="scores"></section><section><h2>Призы</h2><p>Список призов появится позже.</p></section><p id="warn"></p></main><style>#top{display:flex;align-items:end;justify-content:center;gap:6px;margin-top:26px}#top div{flex:1;text-align:center;overflow-wrap:anywhere;border:2px solid;border-radius:14px;box-shadow:3px 4px;padding:12px 2px;font-weight:bold;white-space:pre-line}#scores div{display:flex;align-items:center;justify-content:space-between;padding:6px;border-bottom:1px dashed #aaa}</style><script>const URL_DB='https://nylzppdxnyfjcogdwaft.supabase.co',PUBLIC_KEY='sb_publishable_D3ceGolhDUON5s6ffDkQ0g_2gKP2Sqx'
+let ticket=''
+async function rpc(fn,args){
+let res=await fetch(URL_DB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:PUBLIC_KEY,'Content-Type':'application/json'},body:JSON.stringify(args)})
+if(!res.ok)throw Error('Не удалось подключиться к базе')
+return res.json()}
+async function readData(){let v=await rpc('j_data',{ticket});if(!v){location.reload();throw Error('Войдите снова')}return v}
+async function leave(){try{await rpc('j_data',{ticket,item:'logout'})}finally{location.reload()}}
+pinForm.onsubmit=async e=>{e.preventDefault();let b=pinForm.querySelector('button');b.disabled=true
+try{let v=await rpc('j_enter',{role_name:'rating',pin:codeBox.value});codeBox.value=''
+if(v==='locked')throw Error('Слишком много попыток. Попробуйте через 15 минут.')
+if(!v||v==='invalid')throw Error('Неверный PIN')
+ticket=v;await refresh();pinForm.hidden=true;document.querySelector('main').hidden=false;setInterval(()=>refresh().catch(()=>warn.textContent='Не удалось обновить рейтинг'),30000)
+}catch(x){err.textContent=x.message}finally{b.disabled=false}}
+
+async function refresh(){let rows=await readData();if(!Array.isArray(rows))throw Error('Нет рейтинга');scores.replaceChildren();topBox.replaceChildren();warn.textContent=''
+let rank=0;rows.forEach(({name,points},i)=>{if(!i||points!==rows[i-1].points)rank=i+1
+let row=document.createElement('div'),pts=document.createElement('b');row.textContent=rank+'. '+name;pts.textContent=points+' б.';row.append(pts);scores.append(row)
+if(i<3){let d=document.createElement('div');d.style.cssText='order:'+ [2,1,3][i]+';background:'+['#ffd83d','#2cc5ff','#ff8a1f'][i]+';min-height:'+ [152,125,105][i]+'px';d.textContent=rank+' место\n'+name+'\n'+points+' б.';topBox.append(d)}})}
+const topBox=document.getElementById('top')
+</script></html>
